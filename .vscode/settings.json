@@ -1,0 +1,8 @@
+{
+  // Os projetos desta pasta são Angular 16 / TypeScript 5.0. O language service
+  // "TypeScript Native Preview" (TS 7) reporta erros falsos neles — por exemplo
+  // "Cannot find name 'describe'" em arquivos .spec.ts. Desligado aqui.
+  "js/ts.experimental.useTsgo": false,
+  "typescript.experimental.useTsgo": false,
+  "typescript.tsserver.experimental.enableProjectDiagnostics": false
+}

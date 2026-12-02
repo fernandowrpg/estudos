@@ -32,4 +32,25 @@ describe('AvaliacaoEstrelasComponent', () => {
     component.writeValue(classificacao);
     expect(component.classificacao).toBe(classificacao);
   });
+
+  it('deveria chamar onChange  quando o método classificar for chamado', () => {
+    const onChangeSpy = jest.spyOn(component, 'onChange');
+    const classificacao = 4;
+    component.classificar(classificacao);
+    expect(onChangeSpy).toHaveBeenCalled()
+  });
+
+  it('deveria chamar onTouched  quando o método classificar for chamado', () => {
+    const onChangeSpy = jest.spyOn(component, 'onTouched');
+    const classificacao = 4;
+    component.classificar(classificacao);
+    expect(onChangeSpy).toHaveBeenCalled()
+  });
+  it('não deveria atualizar a classificação quando for readonly', () => {
+    const onChangeSpy = jest.spyOn(component, 'onChange');
+    const classificacao = 4;
+    component.readOnly = true;
+    component.classificar(classificacao);
+    expect(onChangeSpy).not.toHaveBeenCalled();
+  });
 });
